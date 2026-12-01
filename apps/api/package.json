@@ -14,7 +14,7 @@
     "prisma": "prisma"
   },
   "dependencies": {
-    "@bela360/shared": "workspace:*",
+    "@arckhe-bela360/shared": "workspace:*",
     "@prisma/client": "^5.8.0",
     "axios": "^1.6.5",
     "bullmq": "^5.1.0",

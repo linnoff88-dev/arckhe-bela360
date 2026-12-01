@@ -26,7 +26,7 @@ O projeto bela360 e uma plataforma de automacao para negocios de beleza (saloes,
 
 | # | Problema | Solucao | Arquivo |
 |---|----------|---------|---------|
-| 1 | `@bela360/shared` not found | Build shared antes da API | `docker/api/Dockerfile` |
+| 1 | `@arckhe-bela360/shared` not found | Build shared antes da API | `docker/api/Dockerfile` |
 | 2 | public folder not found | Adicionado `.gitkeep` | `apps/web/public/.gitkeep` |
 | 3 | Queue name cannot contain : | Nomes trocados para `-` | `whatsapp.queue.ts` |
 | 4 | maxRetriesPerRequest must be null | Conexao `bullmqConnection` separada | `config/redis.ts` |
@@ -265,7 +265,7 @@ docker compose logs -f
 ## Estrutura de Arquivos
 
 ```
-bela360/
+arckhe-bela360/
 â”œâ”€â”€ apps/
 â”‚   â”œâ”€â”€ api/                    # Backend Express
 â”‚   â”‚   â”œâ”€â”€ src/

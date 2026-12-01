@@ -186,7 +186,7 @@ Appointment
 ## 5. Estrutura de Arquivos do Projeto
 
 ```
-bela360/
+arckhe-bela360/
 ├── apps/
 │   ├── api/                          # Backend Express
 │   │   ├── src/

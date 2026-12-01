@@ -26,7 +26,7 @@ importers:
 
   apps/api:
     dependencies:
-      '@bela360/shared':
+      '@arckhe-bela360/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@prisma/client':

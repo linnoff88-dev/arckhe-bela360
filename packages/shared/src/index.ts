@@ -1,4 +1,4 @@
-// @bela360/shared - Shared types and utilities
+// @arckhe-bela360/shared - Shared types and utilities
 
 export * from './types';
 export * from './utils';

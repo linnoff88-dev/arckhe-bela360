@@ -211,7 +211,7 @@ fi
 if [ ! -f "packages/shared/package.json" ]; then
     cat > packages/shared/package.json << 'EOF'
 {
-  "name": "@bela360/shared",
+  "name": "@arckhe-bela360/shared",
   "version": "0.1.0",
   "private": true,
   "main": "./src/index.ts",

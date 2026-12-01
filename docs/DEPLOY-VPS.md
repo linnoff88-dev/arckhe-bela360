@@ -63,7 +63,7 @@ ssh bela360@SEU_IP_DA_VPS
 
 ```bash
 cd ~
-git clone https://github.com/linnoff88-dev/bela360.git
+git clone https://github.com/linnoff88-dev/arckhe-bela360.git
 cd bela360
 ```
 
@@ -149,10 +149,10 @@ sudo certbot certonly --standalone -d seudominio.com -d api.seudominio.com -d wh
 
 ### 5.3 Copiar certificados para o projeto
 ```bash
-mkdir -p ~/bela360/docker/nginx/certs
-sudo cp /etc/letsencrypt/live/seudominio.com/fullchain.pem ~/bela360/docker/nginx/certs/
-sudo cp /etc/letsencrypt/live/seudominio.com/privkey.pem ~/bela360/docker/nginx/certs/
-sudo chown -R $USER:$USER ~/bela360/docker/nginx/certs/
+mkdir -p ~/arckhe-bela360/docker/nginx/certs
+sudo cp /etc/letsencrypt/live/seudominio.com/fullchain.pem ~/arckhe-bela360/docker/nginx/certs/
+sudo cp /etc/letsencrypt/live/seudominio.com/privkey.pem ~/arckhe-bela360/docker/nginx/certs/
+sudo chown -R $USER:$USER ~/arckhe-bela360/docker/nginx/certs/
 ```
 
 ---
@@ -161,7 +161,7 @@ sudo chown -R $USER:$USER ~/bela360/docker/nginx/certs/
 
 ### 6.1 Editar nginx.conf
 ```bash
-nano ~/bela360/docker/nginx/nginx.conf
+nano ~/arckhe-bela360/docker/nginx/nginx.conf
 ```
 
 ### 6.2 Substituir conteudo:
@@ -335,7 +335,7 @@ curl https://api.seudominio.com/health
 sudo nano /etc/cron.d/certbot-renew
 
 # Adicionar linha:
-0 0 1 * * root certbot renew --quiet && docker-compose -f /home/bela360/bela360/docker-compose.prod.yml restart nginx
+0 0 1 * * root certbot renew --quiet && docker-compose -f /home/arckhe-bela360/docker-compose.prod.yml restart nginx
 ```
 
 ---
@@ -435,7 +435,7 @@ docker compose -f docker-compose.prod.yml restart evolution-api
 
 ### Erro no build da API
 ```bash
-# Se der erro de "@bela360/shared not found"
+# Se der erro de "@arckhe-bela360/shared not found"
 # O Dockerfile ja inclui build do shared antes da API
 
 # Rebuild completo

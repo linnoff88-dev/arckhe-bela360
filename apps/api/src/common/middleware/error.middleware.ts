@@ -2,7 +2,7 @@ import { Request, Response, NextFunction, ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { AppError, ValidationError } from '../errors';
 import { logger } from '../../config';
-import type { ApiResponse } from '@bela360/shared';
+import type { ApiResponse } from '@arckhe-bela360/shared';
 
 export const errorHandler: ErrorRequestHandler = (
   err: Error,

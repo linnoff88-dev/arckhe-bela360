@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '../../config';
 import { AuthenticationError } from '../errors';
-import type { JWTPayload } from '@bela360/shared';
+import type { JWTPayload } from '@arckhe-bela360/shared';
 
 // Extend Express Request type
 declare global {

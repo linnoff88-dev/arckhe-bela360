@@ -24,8 +24,8 @@
       "@components/*": ["./src/components/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@lib/*": ["./src/lib/*"],
-      "@bela360/shared": ["../../packages/shared/src"],
-      "@bela360/shared/*": ["../../packages/shared/src/*"]
+      "@arckhe-bela360/shared": ["../../packages/shared/src"],
+      "@arckhe-bela360/shared/*": ["../../packages/shared/src/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

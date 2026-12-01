@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   output: 'standalone',
-  transpilePackages: ['@bela360/shared'],
+  transpilePackages: ['@arckhe-bela360/shared'],
 
   // Disable x-powered-by header
   poweredByHeader: false,

@@ -91,7 +91,7 @@ export class FinanceController {
 
       res.json({
         success: true,
-        message: 'Configuraçêo removida',
+        message: 'Configuração removida',
       });
     } catch (error) {
       next(error);

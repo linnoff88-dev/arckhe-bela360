@@ -17,7 +17,7 @@ const INTENT_KEYWORDS: Record<MessageIntent, string[]> = {
     'quando pode', 'agenda livre'
   ],
   CANCEL_APPOINTMENT: [
-    'cancelar', 'desmarcar', 'nêo vou', 'nao vou', 'nêo posso ir',
+    'cancelar', 'desmarcar', 'não vou', 'nao vou', 'não posso ir',
     'nao posso ir', 'cancela', 'desmarque'
   ],
   CONFIRM_APPOINTMENT: [
@@ -31,7 +31,7 @@ const INTENT_KEYWORDS: Record<MessageIntent, string[]> = {
   ],
   TALK_TO_HUMAN: [
     'atendente', 'humano', 'pessoa', 'falar com alguém', 'falar com alguem',
-    'nêo é robô', 'nao é robo', 'quero falar', 'atendimento humano',
+    'não é robô', 'nao é robo', 'quero falar', 'atendimento humano',
     'pessoa real', 'funcionário', 'funcionario'
   ],
   UNKNOWN: [],

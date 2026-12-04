@@ -1,263 +1,65 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arckhe-bela360 — ARCKHÉ AI</title>
-<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-bela360/capa/favicon.ico" type="image/x-icon">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
-.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
-.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
-.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
-.nav a:hover{border-color:#6C67BD;color:#6C67BD}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
-.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
-.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
-.wrap p{margin:.8rem 0}
-.wrap strong{color:#AA85B1}
-.wrap a{color:#697B93}
-.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
-.wrap li{margin:.4rem 0}
-pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
-code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
-th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
-td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
-img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
-.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
-.rodape a{color:#697B93}
-</style>
-</head>
-<body>
-<div class="hero"><h1>arckhe-bela360</h1><p>Sistema completo de gestao e automacao para negocios de beleza via WhatsApp</p></div>
-<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-bela360/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-bela360/guia/">Guia</a></div>
-<div class="wrap">
-<p><a href="capa/capa.png">![arckhe-bela360 — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-bela360/)</p>
-<h1>Bela360</h1>
-<p><strong>Sistema completo de gestao e automacao para negocios de beleza via WhatsApp</strong></p>
-<p>!<a href="https://img.shields.io/badge/license-MIT-blue.svg">License</a></p>
-<p>!<a href="https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg">Node</a></p>
-<p>!<a href="https://img.shields.io/badge/typescript-5.3-blue.svg">TypeScript</a></p>
-<p>!<a href="https://img.shields.io/badge/docker-ready-blue.svg">Docker</a></p>
-<p>---</p>
-<h2>Indice</h2>
-<ul>
-<li><a href="#sobre-o-projeto">Sobre o Projeto</a></li>
-<li><a href="#funcionalidades">Funcionalidades</a></li>
-<li><a href="#arquitetura">Arquitetura</a></li>
-<li><a href="#stack-tecnologica">Stack Tecnologica</a></li>
-<li><a href="#instalacao">Instalacao</a></li>
-<li><a href="#configuracao">Configuracao</a></li>
-<li><a href="#deploy-em-producao">Deploy em Producao</a></li>
-<li><a href="#conectar-whatsapp">Conectar WhatsApp</a></li>
-<li><a href="#api-endpoints">API Endpoints</a></li>
-<li><a href="#comandos-uteis">Comandos Uteis</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
-</ul>
-<p>---</p>
-<h2>Sobre o Projeto</h2>
-<p>O <strong>Bela360</strong> e uma plataforma SaaS desenvolvida para saloes de beleza, barbearias, clinicas de estetica e SPAs. O sistema integra agendamento inteligente, CRM de clientes, gestao financeira e automacao de mensagens via WhatsApp em uma unica solucao.</p>
-<h3>Principais Diferenciais</h3>
-<table>
-<tr><th>Diferencial</th><th>Descricao</th></tr>
-<tr><th>**WhatsApp Nativo**</th><th>Integracao direta com Evolution API v2 para envio de mensagens, confirmacoes e lembretes automaticos</th></tr>
-<tr><th>**Agenda Inteligente**</th><th>Visao por profissional, deteccao de conflitos e lista de espera</th></tr>
-<tr><th>**CRM Completo**</th><th>Historico de atendimentos, segmentacao de clientes e preferencias salvas</th></tr>
-<tr><th>**Automacoes**</th><th>Confirmacao automatica, lembretes 24h, reativacao de inativos, aniversarios</th></tr>
-<tr><th>**Multi-Profissional**</th><th>Gestao de equipe com comissoes e ranking de desempenho</th></tr>
-<tr><th>**Programa de Fidelidade**</th><th>Sistema de pontos e recompensas</th></tr>
-<tr><th>**Controle de Estoque**</th><th>Gestao de produtos e alertas de reposicao</th></tr>
-</table>
-<h3>Para quem e?</h3>
-<ul>
-<li>Saloes de beleza</li>
-<li>Barbearias</li>
-<li>Clinicas de estetica</li>
-<li>SPAs e centros de bem-estar</li>
-<li>Studios de manicure/pedicure</li>
-<li>Clinicas de depilacao</li>
-</ul>
-<p>---</p>
-<h2>Funcionalidades</h2>
-<h3>1. Dashboard</h3>
-<pre>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>arckhe-bela360 — ARCKHÉ AI</title> <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-bela360/capa/favicon.ico" type="image/x-icon"> <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6c67bd,#697b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:#aa85b1;margin:1rem auto;max-width:700px}.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}.nav a{color:#697b93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}.nav a:hover{border-color:#6c67bd;color:#6c67bd}.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}.wrap h2{color:#6c67bd;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}.wrap h3{color:#aa85b1;font-size:1.05rem;margin:1rem 0 .5rem}.wrap p{margin:.8rem 0}.wrap strong{color:#aa85b1}.wrap a{color:#697b93}.wrap ol,.wrap ul{margin:.8rem 0 .8rem 1.3rem}.wrap li{margin:.4rem 0}pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#aa85b1;font-size:.9em}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}th{background:#14141f;color:#6c67bd;text-align:left;padding:.6rem;border:1px solid #26263a}td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}.rodape a{color:#697b93}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="hero"><h1>arckhe-bela360</h1><p>Sistema completo de gestao e automacao para negocios de beleza via WhatsApp</p></div> <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-bela360/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-bela360/guia/">Guia</a></div> <div class="wrap"> <p><a href="capa/capa.png">![arckhe-bela360 — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-bela360/)</p> <h1>Bela360</h1> <p><strong>Sistema completo de gestao e automacao para negocios de beleza via WhatsApp</strong></p> <p>!<a href="https://img.shields.io/badge/license-MIT-blue.svg">License</a></p> <p>!<a href="https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg">Node</a></p> <p>!<a href="https://img.shields.io/badge/typescript-5.3-blue.svg">TypeScript</a></p> <p>!<a href="https://img.shields.io/badge/docker-ready-blue.svg">Docker</a></p> <p>---</p> <h2>Indice</h2> <ul> <li><a href="#sobre-o-projeto">Sobre o Projeto</a></li> <li><a href="#funcionalidades">Funcionalidades</a></li> <li><a href="#arquitetura">Arquitetura</a></li> <li><a href="#stack-tecnologica">Stack Tecnologica</a></li> <li><a href="#instalacao">Instalacao</a></li> <li><a href="#configuracao">Configuracao</a></li> <li><a href="#deploy-em-producao">Deploy em Producao</a></li> <li><a href="#conectar-whatsapp">Conectar WhatsApp</a></li> <li><a href="#api-endpoints">API Endpoints</a></li> <li><a href="#comandos-uteis">Comandos Uteis</a></li> <li><a href="#troubleshooting">Troubleshooting</a></li> </ul> <p>---</p> <h2>Sobre o Projeto</h2> <p>O <strong>Bela360</strong> e uma plataforma SaaS desenvolvida para saloes de beleza, barbearias, clinicas de estetica e SPAs. O sistema integra agendamento inteligente, CRM de clientes, gestao financeira e automacao de mensagens via WhatsApp em uma unica solucao.</p> <h3>Principais Diferenciais</h3> <table> <tr><th>Diferencial</th><th>Descricao</th></tr> <tr><th>**WhatsApp Nativo**</th><th>Integracao direta com Evolution API v2 para envio de mensagens, confirmacoes e lembretes automaticos</th></tr> <tr><th>**Agenda Inteligente**</th><th>Visao por profissional, deteccao de conflitos e lista de espera</th></tr> <tr><th>**CRM Completo**</th><th>Historico de atendimentos, segmentacao de clientes e preferencias salvas</th></tr> <tr><th>**Automacoes**</th><th>Confirmacao automatica, lembretes 24h, reativacao de inativos, aniversarios</th></tr> <tr><th>**Multi-Profissional**</th><th>Gestao de equipe com comissoes e ranking de desempenho</th></tr> <tr><th>**Programa de Fidelidade**</th><th>Sistema de pontos e recompensas</th></tr> <tr><th>**Controle de Estoque**</th><th>Gestao de produtos e alertas de reposicao</th></tr> </table> <h3>Para quem e?</h3> <ul> <li>Saloes de beleza</li> <li>Barbearias</li> <li>Clinicas de estetica</li> <li>SPAs e centros de bem-estar</li> <li>Studios de manicure/pedicure</li> <li>Clinicas de depilacao</li> </ul> <p>---</p> <h2>Funcionalidades</h2> <h3>1. Dashboard</h3> <pre>
 /dashboard
-</pre>
-<ul>
-<li>KPIs em tempo real (agendamentos, faturamento, clientes)</li>
-<li>Graficos de evolucao semanal/mensal</li>
-<li>Alertas e notificacoes pendentes</li>
-<li>Resumo do dia (agendamentos, confirmacoes)</li>
-</ul>
-<h3>2. Agenda Inteligente</h3>
-<pre>
+</pre> <ul> <li>KPIs em tempo real (agendamentos, faturamento, clientes)</li> <li>Graficos de evolucao semanal/mensal</li> <li>Alertas e notificacoes pendentes</li> <li>Resumo do dia (agendamentos, confirmacoes)</li> </ul> <h3>2. Agenda Inteligente</h3> <pre>
 /agenda
-</pre>
-<ul>
-<li>Visao por dia/semana/mes</li>
-<li>Filtragem por profissional</li>
-<li>Drag-and-drop para reagendar</li>
-<li>Status: Pendente, Confirmado, Concluido, Cancelado, No-show</li>
-<li>Lista de espera automatica</li>
-<li>Cores por tipo de servico</li>
-</ul>
-<p><strong>Fluxo de Agendamento:</strong></p>
-<pre>
+</pre> <ul> <li>Visao por dia/semana/mes</li> <li>Filtragem por profissional</li> <li>Drag-and-drop para reagendar</li> <li>Status: Pendente, Confirmado, Concluido, Cancelado, No-show</li> <li>Lista de espera automatica</li> <li>Cores por tipo de servico</li> </ul> <p><strong>Fluxo de Agendamento:</strong></p> <pre>
 Cliente agenda → Sistema envia confirmacao WhatsApp →
 Cliente confirma → 24h antes: lembrete automatico →
 Atendimento → Pos-atendimento: pesquisa de satisfacao
-</pre>
-<h3>3. Clientes (CRM)</h3>
-<pre>
+</pre> <h3>3. Clientes (CRM)</h3> <pre>
 /clientes
-</pre>
-<ul>
-<li>Cadastro completo com foto</li>
-<li>Historico de todos os atendimentos</li>
-<li>Segmentacao automatica:</li>
-<li><strong>VIP</strong>: Clientes frequentes/alto ticket</li>
-<li><strong>Regular</strong>: Clientes ativos</li>
-<li><strong>Inativo</strong>: Sem visita ha 60+ dias</li>
-<li><strong>Novo</strong>: Primeiro atendimento</li>
-<li>Preferencias salvas (cor do cabelo, corte preferido, produtos)</li>
-<li>Timeline de interacoes</li>
-<li>Aniversario e lembretes</li>
-</ul>
-<h3>4. Servicos</h3>
-<pre>
+</pre> <ul> <li>Cadastro completo com foto</li> <li>Historico de todos os atendimentos</li> <li>Segmentacao automatica:</li> <li><strong>VIP</strong>: Clientes frequentes/alto ticket</li> <li><strong>Regular</strong>: Clientes ativos</li> <li><strong>Inativo</strong>: Sem visita ha 60+ dias</li> <li><strong>Novo</strong>: Primeiro atendimento</li> <li>Preferencias salvas (cor do cabelo, corte preferido, produtos)</li> <li>Timeline de interacoes</li> <li>Aniversario e lembretes</li> </ul> <h3>4. Servicos</h3> <pre>
 /servicos
-</pre>
-<ul>
-<li>Catalogo completo de servicos</li>
-<li>Preco e duracao</li>
-<li>Profissionais habilitados por servico</li>
-<li>Categorias (Cabelo, Unhas, Estetica, etc)</li>
-<li>Combos e pacotes promocionais</li>
-<li>Comissao por servico</li>
-</ul>
-<h3>5. WhatsApp</h3>
-<pre>
+</pre> <ul> <li>Catalogo completo de servicos</li> <li>Preco e duracao</li> <li>Profissionais habilitados por servico</li> <li>Categorias (Cabelo, Unhas, Estetica, etc)</li> <li>Combos e pacotes promocionais</li> <li>Comissao por servico</li> </ul> <h3>5. WhatsApp</h3> <pre>
 /whatsapp
-</pre>
-<ul>
-<li>Conexao via QR Code</li>
-<li>Status da conexao em tempo real</li>
-<li>Envio de mensagens:</li>
-<li>Texto</li>
-<li>Imagem</li>
-<li>Video</li>
-<li>Documento</li>
-<li>Audio</li>
-<li>Templates de mensagem pre-definidos</li>
-<li>Historico de mensagens enviadas</li>
-<li>Webhooks para recebimento de respostas</li>
-</ul>
-<h3>6. Automacoes</h3>
-<pre>
+</pre> <ul> <li>Conexao via QR Code</li> <li>Status da conexao em tempo real</li> <li>Envio de mensagens:</li> <li>Texto</li> <li>Imagem</li> <li>Video</li> <li>Documento</li> <li>Audio</li> <li>Templates de mensagem pre-definidos</li> <li>Historico de mensagens enviadas</li> <li>Webhooks para recebimento de respostas</li> </ul> <h3>6. Automacoes</h3> <pre>
 /automacao
-</pre>
-<table>
-<tr><th>Automacao</th><th>Trigger</th><th>Acao</th></tr>
-<tr><th>Confirmacao</th><th>Agendamento criado</th><th>Envia WhatsApp pedindo confirmacao</th></tr>
-<tr><th>Lembrete 24h</th><th>24h antes do horario</th><th>Envia lembrete com detalhes</th></tr>
-<tr><th>Pos-atendimento</th><th>Servico concluido</th><th>Envia agradecimento + pesquisa</th></tr>
-<tr><th>Aniversario</th><th>Data de nascimento</th><th>Envia felicitacao + cupom</th></tr>
-<tr><th>Reativacao 30d</th><th>30 dias sem visita</th><th>Envia convite para retorno</th></tr>
-<tr><th>Reativacao 60d</th><th>60 dias sem visita</th><th>Envia promocao especial</th></tr>
-<tr><th>Reativacao 90d</th><th>90 dias sem visita</th><th>Ultima tentativa + desconto</th></tr>
-<tr><th>Vaga disponivel</th><th>Cancelamento na agenda</th><th>Notifica lista de espera</th></tr>
-</table>
-<h3>7. Marketing</h3>
-<pre>
+</pre> <table> <tr><th>Automacao</th><th>Trigger</th><th>Acao</th></tr> <tr><th>Confirmacao</th><th>Agendamento criado</th><th>Envia WhatsApp pedindo confirmacao</th></tr> <tr><th>Lembrete 24h</th><th>24h antes do horario</th><th>Envia lembrete com detalhes</th></tr> <tr><th>Pos-atendimento</th><th>Servico concluido</th><th>Envia agradecimento + pesquisa</th></tr> <tr><th>Aniversario</th><th>Data de nascimento</th><th>Envia felicitacao + cupom</th></tr> <tr><th>Reativacao 30d</th><th>30 dias sem visita</th><th>Envia convite para retorno</th></tr> <tr><th>Reativacao 60d</th><th>60 dias sem visita</th><th>Envia promocao especial</th></tr> <tr><th>Reativacao 90d</th><th>90 dias sem visita</th><th>Ultima tentativa + desconto</th></tr> <tr><th>Vaga disponivel</th><th>Cancelamento na agenda</th><th>Notifica lista de espera</th></tr> </table> <h3>7. Marketing</h3> <pre>
 /marketing
-</pre>
-<ul>
-<li>Campanhas por segmento de cliente</li>
-<li>Disparo em massa via WhatsApp</li>
-<li>Agendamento de campanhas</li>
-<li>Metricas: enviados, entregues, lidos, respondidos</li>
-<li>Templates de campanha</li>
-<li>A/B testing</li>
-</ul>
-<h3>8. Financeiro</h3>
-<pre>
+</pre> <ul> <li>Campanhas por segmento de cliente</li> <li>Disparo em massa via WhatsApp</li> <li>Agendamento de campanhas</li> <li>Metricas: enviados, entregues, lidos, respondidos</li> <li>Templates de campanha</li> <li>A/B testing</li> </ul> <h3>8. Financeiro</h3> <pre>
 /financeiro
-</pre>
-<ul>
-<li>Controle de caixa diario</li>
-<li>Gestao de pagamentos (Dinheiro, Pix, Cartao)</li>
-<li>Comissoes por profissional</li>
-<li>Relatorios de faturamento</li>
-<li>Contas a pagar/receber</li>
-<li>Fluxo de caixa</li>
-<li>Ticket medio por cliente/servico</li>
-</ul>
-<h3>9. Estoque</h3>
-<pre>
+</pre> <ul> <li>Controle de caixa diario</li> <li>Gestao de pagamentos (Dinheiro, Pix, Cartao)</li> <li>Comissoes por profissional</li> <li>Relatorios de faturamento</li> <li>Contas a pagar/receber</li> <li>Fluxo de caixa</li> <li>Ticket medio por cliente/servico</li> </ul> <h3>9. Estoque</h3> <pre>
 /estoque
-</pre>
-<ul>
-<li>Cadastro de produtos</li>
-<li>Controle de entradas/saidas</li>
-<li>Alertas de estoque minimo</li>
-<li>Vinculacao com servicos (ex: tintura gasta por coloracao)</li>
-<li>Historico de movimentacoes</li>
-<li>Fornecedores</li>
-</ul>
-<h3>10. Fidelidade</h3>
-<pre>
+</pre> <ul> <li>Cadastro de produtos</li> <li>Controle de entradas/saidas</li> <li>Alertas de estoque minimo</li> <li>Vinculacao com servicos (ex: tintura gasta por coloracao)</li> <li>Historico de movimentacoes</li> <li>Fornecedores</li> </ul> <h3>10. Fidelidade</h3> <pre>
 /fidelidade
-</pre>
-<ul>
-<li>Sistema de pontos (1 real = X pontos)</li>
-<li>Niveis de fidelidade (Bronze, Prata, Ouro, Diamante)</li>
-<li>Catalogo de recompensas</li>
-<li>Resgate de pontos</li>
-<li>Bonus de aniversario</li>
-<li>Indicacao premiada</li>
-</ul>
-<h3>11. Equipe</h3>
-<pre>
+</pre> <ul> <li>Sistema de pontos (1 real = X pontos)</li> <li>Niveis de fidelidade (Bronze, Prata, Ouro, Diamante)</li> <li>Catalogo de recompensas</li> <li>Resgate de pontos</li> <li>Bonus de aniversario</li> <li>Indicacao premiada</li> </ul> <h3>11. Equipe</h3> <pre>
 /configuracoes → Equipe
-</pre>
-<ul>
-<li>Cadastro de profissionais</li>
-<li>Especialidades e servicos habilitados</li>
-<li>Horarios de trabalho por dia</li>
-<li>Comissoes configuraveis (% ou fixo)</li>
-<li>Ranking de desempenho</li>
-<li>Metas individuais</li>
-</ul>
-<h3>12. Lista de Espera</h3>
-<pre>
+</pre> <ul> <li>Cadastro de profissionais</li> <li>Especialidades e servicos habilitados</li> <li>Horarios de trabalho por dia</li> <li>Comissoes configuraveis (% ou fixo)</li> <li>Ranking de desempenho</li> <li>Metas individuais</li> </ul> <h3>12. Lista de Espera</h3> <pre>
 /lista-espera
-</pre>
-<ul>
-<li>Cadastro de clientes aguardando vaga</li>
-<li>Preferencias de horario</li>
-<li>Notificacao automatica quando abre vaga</li>
-<li>Prioridade por ordem de cadastro</li>
-</ul>
-<h3>13. Analytics</h3>
-<pre>
+</pre> <ul> <li>Cadastro de clientes aguardando vaga</li> <li>Preferencias de horario</li> <li>Notificacao automatica quando abre vaga</li> <li>Prioridade por ordem de cadastro</li> </ul> <h3>13. Analytics</h3> <pre>
 /analiticos
-</pre>
-<ul>
-<li>Graficos de faturamento</li>
-<li>Taxa de ocupacao da agenda</li>
-<li>Servicos mais vendidos</li>
-<li>Profissionais mais produtivos</li>
-<li>Taxa de retorno de clientes</li>
-<li>Horarios de pico</li>
-<li>Comparativo mensal/anual</li>
-</ul>
-<p>---</p>
-<h2>Arquitetura</h2>
-<pre>
+</pre> <ul> <li>Graficos de faturamento</li> <li>Taxa de ocupacao da agenda</li> <li>Servicos mais vendidos</li> <li>Profissionais mais produtivos</li> <li>Taxa de retorno de clientes</li> <li>Horarios de pico</li> <li>Comparativo mensal/anual</li> </ul> <p>---</p> <h2>Arquitetura</h2> <pre>
 bela360/
 ├── apps/
 │   ├── api/                     # Backend Express.js + TypeScript
@@ -310,9 +112,7 @@ bela360/
 │
 ├── docs/                        # Documentacao
 └── scripts/                     # Scripts de automacao
-</pre>
-<h3>Diagrama de Fluxo</h3>
-<pre>
+</pre> <h3>Diagrama de Fluxo</h3> <pre>
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │   Cliente   │────▶│   Nginx     │────▶│  Next.js    │
 │  (Browser)  │     │  (Proxy)    │     │  (Frontend) │
@@ -329,79 +129,27 @@ bela360/
                     │ PostgreSQL  │     │    Redis    │     │ Evolution   │
                     │ (Database)  │     │   (Cache)   │     │ (WhatsApp)  │
                     └─────────────┘     └─────────────┘     └─────────────┘
-</pre>
-<p>---</p>
-<h2>Stack Tecnologica</h2>
-<table>
-<tr><th>Camada</th><th>Tecnologia</th><th>Versao</th><th>Uso</th></tr>
-<tr><th>**Frontend**</th><th>Next.js (App Router)</th><th>14.x</th><th>Interface do usuario</th></tr>
-<tr><th>**UI Components**</th><th>TailwindCSS + shadcn/ui</th><th>3.x</th><th>Estilizacao</th></tr>
-<tr><th>**Backend**</th><th>Express.js + TypeScript</th><th>4.x</th><th>API REST</th></tr>
-<tr><th>**ORM**</th><th>Prisma</th><th>5.x</th><th>Acesso ao banco</th></tr>
-<tr><th>**Banco de Dados**</th><th>PostgreSQL</th><th>15</th><th>Persistencia</th></tr>
-<tr><th>**Cache/Filas**</th><th>Redis</th><th>7</th><th>Cache e jobs</th></tr>
-<tr><th>**WhatsApp**</th><th>Evolution API</th><th>v2.3.7</th><th>Mensagens</th></tr>
-<tr><th>**Monorepo**</th><th>pnpm workspaces</th><th>8.x</th><th>Gerenciamento</th></tr>
-<tr><th>**Deploy**</th><th>Docker Compose</th><th>-</th><th>Containerizacao</th></tr>
-<tr><th>**Proxy**</th><th>Nginx</th><th>Alpine</th><th>Reverse proxy + SSL</th></tr>
-<tr><th>**Validacao**</th><th>Zod</th><th>3.x</th><th>Schema validation</th></tr>
-<tr><th>**Logs**</th><th>Pino</th><th>8.x</th><th>Logging estruturado</th></tr>
-</table>
-<p>---</p>
-<h2>Instalacao</h2>
-<h3>Pre-requisitos</h3>
-<ul>
-<li><strong>Node.js</strong> >= 20.0.0</li>
-<li><strong>pnpm</strong> >= 8.0.0</li>
-<li><strong>Docker</strong> e <strong>Docker Compose</strong></li>
-<li><strong>Git</strong></li>
-</ul>
-<h3>1. Clonar o Repositorio</h3>
-<pre>
+</pre> <p>---</p> <h2>Stack Tecnologica</h2> <table> <tr><th>Camada</th><th>Tecnologia</th><th>Versao</th><th>Uso</th></tr> <tr><th>**Frontend**</th><th>Next.js (App Router)</th><th>14.x</th><th>Interface do usuario</th></tr> <tr><th>**UI Components**</th><th>TailwindCSS + shadcn/ui</th><th>3.x</th><th>Estilizacao</th></tr> <tr><th>**Backend**</th><th>Express.js + TypeScript</th><th>4.x</th><th>API REST</th></tr> <tr><th>**ORM**</th><th>Prisma</th><th>5.x</th><th>Acesso ao banco</th></tr> <tr><th>**Banco de Dados**</th><th>PostgreSQL</th><th>15</th><th>Persistencia</th></tr> <tr><th>**Cache/Filas**</th><th>Redis</th><th>7</th><th>Cache e jobs</th></tr> <tr><th>**WhatsApp**</th><th>Evolution API</th><th>v2.3.7</th><th>Mensagens</th></tr> <tr><th>**Monorepo**</th><th>pnpm workspaces</th><th>8.x</th><th>Gerenciamento</th></tr> <tr><th>**Deploy**</th><th>Docker Compose</th><th>-</th><th>Containerizacao</th></tr> <tr><th>**Proxy**</th><th>Nginx</th><th>Alpine</th><th>Reverse proxy + SSL</th></tr> <tr><th>**Validacao**</th><th>Zod</th><th>3.x</th><th>Schema validation</th></tr> <tr><th>**Logs**</th><th>Pino</th><th>8.x</th><th>Logging estruturado</th></tr> </table> <p>---</p> <h2>Instalacao</h2> <h3>Pre-requisitos</h3> <ul> <li><strong>Node.js</strong> >= 20.0.0</li> <li><strong>pnpm</strong> >= 8.0.0</li> <li><strong>Docker</strong> e <strong>Docker Compose</strong></li> <li><strong>Git</strong></li> </ul> <h3>1. Clonar o Repositorio</h3> <pre>
 git clone https://github.com/seu-usuario/bela360.git
 cd bela360
-</pre>
-<h3>2. Instalar Dependencias</h3>
-<pre>
+</pre> <h3>2. Instalar Dependencias</h3> <pre>
 pnpm install
-</pre>
-<h3>3. Configurar Variaveis de Ambiente</h3>
-<pre>
+</pre> <h3>3. Configurar Variaveis de Ambiente</h3> <pre>
 cp .env.example .env
-</pre>
-<p>Edite o arquivo <code>.env</code> (veja secao <a href="#configuracao">Configuracao</a>).</p>
-<h3>4. Iniciar Banco de Dados</h3>
-<pre>
+</pre> <p>Edite o arquivo <code>.env</code> (veja secao <a href="#configuracao">Configuracao</a>).</p> <h3>4. Iniciar Banco de Dados</h3> <pre>
 # Subir PostgreSQL e Redis
 docker-compose up -d postgres redis
 
 # Aguardar containers ficarem saudaveis
 docker-compose ps
-</pre>
-<h3>5. Rodar Migrations</h3>
-<pre>
+</pre> <h3>5. Rodar Migrations</h3> <pre>
 pnpm db:migrate
-</pre>
-<h3>6. (Opcional) Popular com Dados de Exemplo</h3>
-<pre>
+</pre> <h3>6. (Opcional) Popular com Dados de Exemplo</h3> <pre>
 pnpm db:seed
-</pre>
-<h3>7. Iniciar em Desenvolvimento</h3>
-<pre>
+</pre> <h3>7. Iniciar em Desenvolvimento</h3> <pre>
 # API + Web em paralelo
 pnpm dev
-</pre>
-<h3>8. Acessar</h3>
-<table>
-<tr><th>Servico</th><th>URL</th></tr>
-<tr><th>Frontend</th><th>http://localhost:3000</th></tr>
-<tr><th>API</th><th>http://localhost:3001</th></tr>
-<tr><th>Evolution API</th><th>http://localhost:8080</th></tr>
-</table>
-<p>---</p>
-<h2>Configuracao</h2>
-<h3>Variaveis de Ambiente</h3>
-<pre>
+</pre> <h3>8. Acessar</h3> <table> <tr><th>Servico</th><th>URL</th></tr> <tr><th>Frontend</th><th>http://localhost:3000</th></tr> <tr><th>API</th><th>http://localhost:3001</th></tr> <tr><th>Evolution API</th><th>http://localhost:8080</th></tr> </table> <p>---</p> <h2>Configuracao</h2> <h3>Variaveis de Ambiente</h3> <pre>
 # ===========================================
 # Database
 # ===========================================
@@ -441,32 +189,16 @@ FRONTEND_URL=http://localhost:3000
 # ===========================================
 # NODE_ENV=production
 # SENTRY_DSN=https://xxx@sentry.io/xxx
-</pre>
-<h3>Gerar Chaves JWT</h3>
-<pre>
+</pre> <h3>Gerar Chaves JWT</h3> <pre>
 # JWT_SECRET
 openssl rand -base64 32
 
 # JWT_REFRESH_SECRET
 openssl rand -base64 32
-</pre>
-<h3>Gerar API Key da Evolution</h3>
-<pre>
+</pre> <h3>Gerar API Key da Evolution</h3> <pre>
 # Gerar uma chave aleatoria
 openssl rand -hex 32
-</pre>
-<p>---</p>
-<h2>Deploy em Producao</h2>
-<h3>Requisitos do Servidor</h3>
-<table>
-<tr><th>Recurso</th><th>Minimo</th><th>Recomendado</th></tr>
-<tr><th>vCPUs</th><th>2</th><th>4</th></tr>
-<tr><th>RAM</th><th>4GB</th><th>8GB</th></tr>
-<tr><th>Disco</th><th>40GB SSD</th><th>80GB SSD</th></tr>
-<tr><th>SO</th><th>Ubuntu 22.04 LTS</th><th>Ubuntu 22.04 LTS</th></tr>
-</table>
-<h3>1. Preparar Servidor</h3>
-<pre>
+</pre> <p>---</p> <h2>Deploy em Producao</h2> <h3>Requisitos do Servidor</h3> <table> <tr><th>Recurso</th><th>Minimo</th><th>Recomendado</th></tr> <tr><th>vCPUs</th><th>2</th><th>4</th></tr> <tr><th>RAM</th><th>4GB</th><th>8GB</th></tr> <tr><th>Disco</th><th>40GB SSD</th><th>80GB SSD</th></tr> <tr><th>SO</th><th>Ubuntu 22.04 LTS</th><th>Ubuntu 22.04 LTS</th></tr> </table> <h3>1. Preparar Servidor</h3> <pre>
 # Atualizar sistema
 sudo apt update &amp;&amp; sudo apt upgrade -y
 
@@ -480,28 +212,20 @@ sudo apt install docker-compose-plugin
 # Relogar para aplicar grupo docker
 exit
 # Conectar novamente
-</pre>
-<h3>2. Clonar Projeto</h3>
-<pre>
+</pre> <h3>2. Clonar Projeto</h3> <pre>
 git clone https://github.com/seu-usuario/bela360.git
 cd bela360
-</pre>
-<h3>3. Configurar Ambiente</h3>
-<pre>
+</pre> <h3>3. Configurar Ambiente</h3> <pre>
 cp .env.example .env
 nano .env
-</pre>
-<p>Configurar com valores de producao:</p>
-<pre>
+</pre> <p>Configurar com valores de producao:</p> <pre>
 NODE_ENV=production
 POSTGRES_PASSWORD=senha_muito_forte_producao
 JWT_SECRET=chave_unica_producao
 FRONTEND_URL=https://seu-dominio.com
 NEXT_PUBLIC_API_URL=https://seu-dominio.com/api
 EVOLUTION_PUBLIC_URL=https://seu-dominio.com/evolution
-</pre>
-<h3>4. Configurar SSL (Certificados)</h3>
-<pre>
+</pre> <h3>4. Configurar SSL (Certificados)</h3> <pre>
 # Criar diretorio para certificados
 mkdir -p docker/nginx/certs
 
@@ -512,9 +236,7 @@ sudo certbot certonly --standalone -d seu-dominio.com
 # Copiar certificados
 sudo cp /etc/letsencrypt/live/seu-dominio.com/fullchain.pem docker/nginx/certs/
 sudo cp /etc/letsencrypt/live/seu-dominio.com/privkey.pem docker/nginx/certs/
-</pre>
-<h3>5. Build e Deploy</h3>
-<pre>
+</pre> <h3>5. Build e Deploy</h3> <pre>
 # Build das imagens
 docker-compose -f docker-compose.prod.yml build
 
@@ -526,46 +248,19 @@ docker-compose -f docker-compose.prod.yml ps
 
 # Rodar migrations
 docker-compose -f docker-compose.prod.yml exec api npx prisma migrate deploy
-</pre>
-<h3>6. Verificar Logs</h3>
-<pre>
+</pre> <h3>6. Verificar Logs</h3> <pre>
 # Todos os servicos
 docker-compose -f docker-compose.prod.yml logs -f
 
 # Servico especifico
 docker-compose -f docker-compose.prod.yml logs -f api
-</pre>
-<h3>7. Configurar Renovacao Automatica de SSL</h3>
-<pre>
+</pre> <h3>7. Configurar Renovacao Automatica de SSL</h3> <pre>
 # Adicionar ao crontab
 sudo crontab -e
 
 # Adicionar linha:
 0 0 1 * * certbot renew --quiet &amp;&amp; docker-compose -f /path/to/arckhe-bela360/docker-compose.prod.yml restart nginx
-</pre>
-<p>---</p>
-<h2>Conectar WhatsApp</h2>
-<h3>Via Dashboard</h3>
-<p>1. Acesse <code>/whatsapp</code> no sistema</p>
-<p>2. Clique em "Conectar WhatsApp"</p>
-<p>3. Escaneie o QR Code com o WhatsApp do celular</p>
-<p>4. Aguarde a confirmacao de conexao</p>
-<h3>Via Evolution Manager</h3>
-<p>1. Acesse <code>https://seu-dominio.com/evolution</code> (ou <code>http://localhost:8080</code>)</p>
-<p>2. Faca login com a API Key configurada</p>
-<p>3. Crie uma nova instancia com nome <code>bela360</code></p>
-<p>4. Escaneie o QR Code</p>
-<p>5. Configure o webhook: <code>http://api:3001/api/webhooks/whatsapp</code></p>
-<h3>Eventos de Webhook</h3>
-<table>
-<tr><th>Evento</th><th>Descricao</th></tr>
-<tr><th>`MESSAGES_UPSERT`</th><th>Nova mensagem recebida</th></tr>
-<tr><th>`MESSAGES_UPDATE`</th><th>Mensagem atualizada (lida, entregue)</th></tr>
-<tr><th>`CONNECTION_UPDATE`</th><th>Mudanca no status da conexao</th></tr>
-<tr><th>`QRCODE_UPDATED`</th><th>Novo QR Code gerado</th></tr>
-</table>
-<h3>Testar Envio</h3>
-<pre>
+</pre> <p>---</p> <h2>Conectar WhatsApp</h2> <h3>Via Dashboard</h3> <p>1. Acesse <code>/whatsapp</code> no sistema</p> <p>2. Clique em "Conectar WhatsApp"</p> <p>3. Escaneie o QR Code com o WhatsApp do celular</p> <p>4. Aguarde a confirmacao de conexao</p> <h3>Via Evolution Manager</h3> <p>1. Acesse <code>https://seu-dominio.com/evolution</code> (ou <code>http://localhost:8080</code>)</p> <p>2. Faca login com a API Key configurada</p> <p>3. Crie uma nova instancia com nome <code>bela360</code></p> <p>4. Escaneie o QR Code</p> <p>5. Configure o webhook: <code>http://api:3001/api/webhooks/whatsapp</code></p> <h3>Eventos de Webhook</h3> <table> <tr><th>Evento</th><th>Descricao</th></tr> <tr><th>`MESSAGES_UPSERT`</th><th>Nova mensagem recebida</th></tr> <tr><th>`MESSAGES_UPDATE`</th><th>Mensagem atualizada (lida, entregue)</th></tr> <tr><th>`CONNECTION_UPDATE`</th><th>Mudanca no status da conexao</th></tr> <tr><th>`QRCODE_UPDATED`</th><th>Novo QR Code gerado</th></tr> </table> <h3>Testar Envio</h3> <pre>
 # Via curl
 curl -X POST http://localhost:3001/api/whatsapp/send \
   -H &quot;Content-Type: application/json&quot; \
@@ -574,130 +269,32 @@ curl -X POST http://localhost:3001/api/whatsapp/send \
     &quot;number&quot;: &quot;5511999999999&quot;,
     &quot;text&quot;: &quot;Teste de mensagem do Bela360!&quot;
   }&#x27;
-</pre>
-<p>---</p>
-<h2>API Endpoints</h2>
-<h3>Autenticacao</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>POST</th><th>`/api/auth/register`</th><th>Registrar novo usuario</th></tr>
-<tr><th>POST</th><th>`/api/auth/login`</th><th>Login</th></tr>
-<tr><th>POST</th><th>`/api/auth/logout`</th><th>Logout</th></tr>
-<tr><th>POST</th><th>`/api/auth/refresh`</th><th>Renovar token</th></tr>
-<tr><th>GET</th><th>`/api/auth/me`</th><th>Usuario atual</th></tr>
-</table>
-<h3>Negocios</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>POST</th><th>`/api/businesses`</th><th>Criar negocio</th></tr>
-<tr><th>GET</th><th>`/api/businesses/:id`</th><th>Detalhes do negocio</th></tr>
-<tr><th>PUT</th><th>`/api/businesses/:id`</th><th>Atualizar negocio</th></tr>
-</table>
-<h3>Clientes</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/clients`</th><th>Listar clientes</th></tr>
-<tr><th>POST</th><th>`/api/clients`</th><th>Criar cliente</th></tr>
-<tr><th>GET</th><th>`/api/clients/:id`</th><th>Detalhes do cliente</th></tr>
-<tr><th>PUT</th><th>`/api/clients/:id`</th><th>Atualizar cliente</th></tr>
-<tr><th>DELETE</th><th>`/api/clients/:id`</th><th>Remover cliente</th></tr>
-<tr><th>GET</th><th>`/api/clients/:id/history`</th><th>Historico de atendimentos</th></tr>
-</table>
-<h3>Agendamentos</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/appointments`</th><th>Listar agendamentos</th></tr>
-<tr><th>POST</th><th>`/api/appointments`</th><th>Criar agendamento</th></tr>
-<tr><th>GET</th><th>`/api/appointments/:id`</th><th>Detalhes</th></tr>
-<tr><th>PUT</th><th>`/api/appointments/:id`</th><th>Atualizar</th></tr>
-<tr><th>DELETE</th><th>`/api/appointments/:id`</th><th>Cancelar</th></tr>
-<tr><th>POST</th><th>`/api/appointments/:id/confirm`</th><th>Confirmar</th></tr>
-<tr><th>POST</th><th>`/api/appointments/:id/complete`</th><th>Concluir</th></tr>
-<tr><th>POST</th><th>`/api/appointments/:id/no-show`</th><th>Marcar falta</th></tr>
-</table>
-<h3>Servicos</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/services`</th><th>Listar servicos</th></tr>
-<tr><th>POST</th><th>`/api/services`</th><th>Criar servico</th></tr>
-<tr><th>PUT</th><th>`/api/services/:id`</th><th>Atualizar servico</th></tr>
-<tr><th>DELETE</th><th>`/api/services/:id`</th><th>Remover servico</th></tr>
-</table>
-<h3>Profissionais</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/professionals`</th><th>Listar profissionais</th></tr>
-<tr><th>POST</th><th>`/api/professionals`</th><th>Criar profissional</th></tr>
-<tr><th>GET</th><th>`/api/professionals/:id`</th><th>Detalhes</th></tr>
-<tr><th>PUT</th><th>`/api/professionals/:id`</th><th>Atualizar</th></tr>
-<tr><th>GET</th><th>`/api/professionals/:id/schedule`</th><th>Agenda do profissional</th></tr>
-</table>
-<h3>WhatsApp</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>POST</th><th>`/api/whatsapp/instance`</th><th>Criar instancia</th></tr>
-<tr><th>GET</th><th>`/api/whatsapp/instance`</th><th>Status da instancia</th></tr>
-<tr><th>GET</th><th>`/api/whatsapp/qrcode`</th><th>Obter QR Code</th></tr>
-<tr><th>POST</th><th>`/api/whatsapp/send`</th><th>Enviar mensagem</th></tr>
-<tr><th>POST</th><th>`/api/webhooks/whatsapp`</th><th>Webhook de recebimento</th></tr>
-</table>
-<h3>Financeiro</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/finance/summary`</th><th>Resumo financeiro</th></tr>
-<tr><th>GET</th><th>`/api/finance/transactions`</th><th>Listar transacoes</th></tr>
-<tr><th>POST</th><th>`/api/finance/transactions`</th><th>Nova transacao</th></tr>
-<tr><th>GET</th><th>`/api/finance/commissions`</th><th>Comissoes</th></tr>
-</table>
-<h3>Marketing</h3>
-<table>
-<tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/campaigns`</th><th>Listar campanhas</th></tr>
-<tr><th>POST</th><th>`/api/campaigns`</th><th>Criar campanha</th></tr>
-<tr><th>POST</th><th>`/api/campaigns/:id/send`</th><th>Disparar campanha</th></tr>
-<tr><th>GET</th><th>`/api/campaigns/:id/stats`</th><th>Estatisticas</th></tr>
-</table>
-<p>---</p>
-<h2>Comandos Uteis</h2>
-<h3>Desenvolvimento</h3>
-<pre>
+</pre> <p>---</p> <h2>API Endpoints</h2> <h3>Autenticacao</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>POST</th><th>`/api/auth/register`</th><th>Registrar novo usuario</th></tr> <tr><th>POST</th><th>`/api/auth/login`</th><th>Login</th></tr> <tr><th>POST</th><th>`/api/auth/logout`</th><th>Logout</th></tr> <tr><th>POST</th><th>`/api/auth/refresh`</th><th>Renovar token</th></tr> <tr><th>GET</th><th>`/api/auth/me`</th><th>Usuario atual</th></tr> </table> <h3>Negocios</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>POST</th><th>`/api/businesses`</th><th>Criar negocio</th></tr> <tr><th>GET</th><th>`/api/businesses/:id`</th><th>Detalhes do negocio</th></tr> <tr><th>PUT</th><th>`/api/businesses/:id`</th><th>Atualizar negocio</th></tr> </table> <h3>Clientes</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>GET</th><th>`/api/clients`</th><th>Listar clientes</th></tr> <tr><th>POST</th><th>`/api/clients`</th><th>Criar cliente</th></tr> <tr><th>GET</th><th>`/api/clients/:id`</th><th>Detalhes do cliente</th></tr> <tr><th>PUT</th><th>`/api/clients/:id`</th><th>Atualizar cliente</th></tr> <tr><th>DELETE</th><th>`/api/clients/:id`</th><th>Remover cliente</th></tr> <tr><th>GET</th><th>`/api/clients/:id/history`</th><th>Historico de atendimentos</th></tr> </table> <h3>Agendamentos</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>GET</th><th>`/api/appointments`</th><th>Listar agendamentos</th></tr> <tr><th>POST</th><th>`/api/appointments`</th><th>Criar agendamento</th></tr> <tr><th>GET</th><th>`/api/appointments/:id`</th><th>Detalhes</th></tr> <tr><th>PUT</th><th>`/api/appointments/:id`</th><th>Atualizar</th></tr> <tr><th>DELETE</th><th>`/api/appointments/:id`</th><th>Cancelar</th></tr> <tr><th>POST</th><th>`/api/appointments/:id/confirm`</th><th>Confirmar</th></tr> <tr><th>POST</th><th>`/api/appointments/:id/complete`</th><th>Concluir</th></tr> <tr><th>POST</th><th>`/api/appointments/:id/no-show`</th><th>Marcar falta</th></tr> </table> <h3>Servicos</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>GET</th><th>`/api/services`</th><th>Listar servicos</th></tr> <tr><th>POST</th><th>`/api/services`</th><th>Criar servico</th></tr> <tr><th>PUT</th><th>`/api/services/:id`</th><th>Atualizar servico</th></tr> <tr><th>DELETE</th><th>`/api/services/:id`</th><th>Remover servico</th></tr> </table> <h3>Profissionais</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>GET</th><th>`/api/professionals`</th><th>Listar profissionais</th></tr> <tr><th>POST</th><th>`/api/professionals`</th><th>Criar profissional</th></tr> <tr><th>GET</th><th>`/api/professionals/:id`</th><th>Detalhes</th></tr> <tr><th>PUT</th><th>`/api/professionals/:id`</th><th>Atualizar</th></tr> <tr><th>GET</th><th>`/api/professionals/:id/schedule`</th><th>Agenda do profissional</th></tr> </table> <h3>WhatsApp</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>POST</th><th>`/api/whatsapp/instance`</th><th>Criar instancia</th></tr> <tr><th>GET</th><th>`/api/whatsapp/instance`</th><th>Status da instancia</th></tr> <tr><th>GET</th><th>`/api/whatsapp/qrcode`</th><th>Obter QR Code</th></tr> <tr><th>POST</th><th>`/api/whatsapp/send`</th><th>Enviar mensagem</th></tr> <tr><th>POST</th><th>`/api/webhooks/whatsapp`</th><th>Webhook de recebimento</th></tr> </table> <h3>Financeiro</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>GET</th><th>`/api/finance/summary`</th><th>Resumo financeiro</th></tr> <tr><th>GET</th><th>`/api/finance/transactions`</th><th>Listar transacoes</th></tr> <tr><th>POST</th><th>`/api/finance/transactions`</th><th>Nova transacao</th></tr> <tr><th>GET</th><th>`/api/finance/commissions`</th><th>Comissoes</th></tr> </table> <h3>Marketing</h3> <table> <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr> <tr><th>GET</th><th>`/api/campaigns`</th><th>Listar campanhas</th></tr> <tr><th>POST</th><th>`/api/campaigns`</th><th>Criar campanha</th></tr> <tr><th>POST</th><th>`/api/campaigns/:id/send`</th><th>Disparar campanha</th></tr> <tr><th>GET</th><th>`/api/campaigns/:id/stats`</th><th>Estatisticas</th></tr> </table> <p>---</p> <h2>Comandos Uteis</h2> <h3>Desenvolvimento</h3> <pre>
 pnpm dev              # Iniciar API e Web
 pnpm dev:api          # Apenas API
 pnpm dev:web          # Apenas Web
-</pre>
-<h3>Build</h3>
-<pre>
+</pre> <h3>Build</h3> <pre>
 pnpm build            # Build completo
 pnpm build:api        # Build API
 pnpm build:web        # Build Web
-</pre>
-<h3>Database</h3>
-<pre>
+</pre> <h3>Database</h3> <pre>
 pnpm db:migrate       # Rodar migrations
 pnpm db:generate      # Gerar Prisma Client
 pnpm db:studio        # Abrir Prisma Studio (GUI)
 pnpm db:seed          # Popular banco
 pnpm db:reset         # Reset completo
-</pre>
-<h3>Testes</h3>
-<pre>
+</pre> <h3>Testes</h3> <pre>
 pnpm test             # Todos os testes
 pnpm test:api         # Testes da API
-</pre>
-<h3>Lint e Formatacao</h3>
-<pre>
+</pre> <h3>Lint e Formatacao</h3> <pre>
 pnpm lint             # Verificar linting
 pnpm lint:fix         # Corrigir linting
 pnpm format           # Formatar codigo
-</pre>
-<h3>Docker</h3>
-<pre>
+</pre> <h3>Docker</h3> <pre>
 pnpm docker:dev       # Subir containers dev
 pnpm docker:stop      # Parar containers
 pnpm docker:logs      # Ver logs
-</pre>
-<h3>Producao</h3>
-<pre>
+</pre> <h3>Producao</h3> <pre>
 # Build
 docker-compose -f docker-compose.prod.yml build
 
@@ -712,11 +309,7 @@ docker-compose -f docker-compose.prod.yml logs -f
 
 # Migrations
 docker-compose -f docker-compose.prod.yml exec api npx prisma migrate deploy
-</pre>
-<p>---</p>
-<h2>Troubleshooting</h2>
-<h3>Container nao inicia</h3>
-<pre>
+</pre> <p>---</p> <h2>Troubleshooting</h2> <h3>Container nao inicia</h3> <pre>
 # Ver logs detalhados
 docker-compose -f docker-compose.prod.yml logs api
 
@@ -725,9 +318,7 @@ docker-compose -f docker-compose.prod.yml ps
 
 # Reiniciar container especifico
 docker-compose -f docker-compose.prod.yml restart api
-</pre>
-<h3>Erro de conexao com banco</h3>
-<pre>
+</pre> <h3>Erro de conexao com banco</h3> <pre>
 # Verificar se PostgreSQL esta rodando
 docker-compose -f docker-compose.prod.yml exec postgres pg_isready
 
@@ -736,38 +327,21 @@ docker-compose -f docker-compose.prod.yml exec api npx prisma db pull
 
 # Ver logs do PostgreSQL
 docker-compose -f docker-compose.prod.yml logs postgres
-</pre>
-<h3>WhatsApp nao conecta</h3>
-<p>1. Verificar se Evolution API esta saudavel:</p>
-<pre>
+</pre> <h3>WhatsApp nao conecta</h3> <p>1. Verificar se Evolution API esta saudavel:</p> <pre>
    curl http://localhost:8080
-</pre>
-<p>2. Conferir API Key nas variaveis de ambiente</p>
-<p>3. Verificar logs:</p>
-<pre>
+</pre> <p>2. Conferir API Key nas variaveis de ambiente</p> <p>3. Verificar logs:</p> <pre>
    docker logs bela360-evolution
-</pre>
-<p>4. Tentar reconectar via QR Code</p>
-<p>5. Verificar se webhook esta configurado:</p>
-<pre>
+</pre> <p>4. Tentar reconectar via QR Code</p> <p>5. Verificar se webhook esta configurado:</p> <pre>
    curl -X GET &quot;http://localhost:8080/instance/connectionState/bela360&quot; \
      -H &quot;apikey: SUA_API_KEY&quot;
-</pre>
-<h3>Erro de CORS</h3>
-<p>Em producao, verificar se <code>FRONTEND_URL</code> esta correto no <code>.env</code>.</p>
-<pre>
+</pre> <h3>Erro de CORS</h3> <p>Em producao, verificar se <code>FRONTEND_URL</code> esta correto no <code>.env</code>.</p> <pre>
 FRONTEND_URL=https://seu-dominio-correto.com
-</pre>
-<h3>Memoria insuficiente</h3>
-<p>Se containers estiverem reiniciando, pode ser falta de memoria:</p>
-<pre>
+</pre> <h3>Memoria insuficiente</h3> <p>Se containers estiverem reiniciando, pode ser falta de memoria:</p> <pre>
 # Ver uso de memoria
 docker stats
 
 # Aumentar limites no docker-compose.prod.yml se necessario
-</pre>
-<h3>Certificado SSL expirado</h3>
-<pre>
+</pre> <h3>Certificado SSL expirado</h3> <pre>
 # Renovar certificado
 sudo certbot renew
 
@@ -777,65 +351,45 @@ sudo cp /etc/letsencrypt/live/seu-dominio.com/privkey.pem docker/nginx/certs/
 
 # Reiniciar nginx
 docker-compose -f docker-compose.prod.yml restart nginx
-</pre>
-<p>---</p>
-<h2>Status do Projeto</h2>
-<h3>Implementado (~70%)</h3>
-<ul>
-<li>[x] Dashboard com KPIs</li>
-<li>[x] Agenda visual por profissional</li>
-<li>[x] CRM de clientes</li>
-<li>[x] Cadastro de servicos</li>
-<li>[x] Integracao WhatsApp (Evolution API)</li>
-<li>[x] Gestao financeira</li>
-<li>[x] Controle de estoque</li>
-<li>[x] Programa de fidelidade</li>
-<li>[x] Lista de espera</li>
-<li>[x] Marketing/Campanhas</li>
-<li>[x] Configuracoes do negocio</li>
-</ul>
-<h3>Em Desenvolvimento (~25%)</h3>
-<ul>
-<li>[ ] Conexao frontend-backend (mock data → APIs reais)</li>
-<li>[ ] Autenticacao completa (JWT funcionando)</li>
-<li>[ ] Automacoes agendadas (BullMQ)</li>
-<li>[ ] Webhooks de WhatsApp</li>
-</ul>
-<h3>Pendente (~5%)</h3>
-<ul>
-<li>[ ] App mobile (React Native)</li>
-<li>[ ] Integracao pagamentos (Stripe/PagSeguro)</li>
-<li>[ ] Relatorios exportaveis (PDF/Excel)</li>
-</ul>
-<p>---</p>
-<h2>Licenca</h2>
-<p>Este projeto esta sob a licenca MIT. Veja o arquivo <a href="LICENSE">LICENSE</a> para mais detalhes.</p>
-<p>---</p>
-<h2>Contribuindo</h2>
-<p>1. Fork o projeto</p>
-<p>2. Crie sua branch (<code>git checkout -b feature/nova-funcionalidade</code>)</p>
-<p>3. Commit suas mudancas (<code>git commit -m 'Adiciona nova funcionalidade'</code>)</p>
-<p>4. Push para a branch (<code>git push origin feature/nova-funcionalidade</code>)</p>
-<p>5. Abra um Pull Request</p>
-<p>---</p>
-<h2>Suporte</h2>
-<ul>
-<li><strong>Issues</strong>: <a href="https://github.com/seu-usuario/arckhe-bela360/issues">GitHub Issues</a></li>
-<li><strong>Documentacao</strong>: <a href="./docs/">docs/</a></li>
-</ul>
-<p>---</p>
-<h2>Links Uteis</h2>
-<ul>
-<li><a href="https://nextjs.org/docs">Next.js Documentation</a></li>
-<li><a href="https://www.prisma.io/docs">Prisma Documentation</a></li>
-<li><a href="https://doc.evolution-api.com/">Evolution API Documentation</a></li>
-<li><a href="https://tailwindcss.com/docs">TailwindCSS Documentation</a></li>
-<li><a href="https://ui.shadcn.com/">shadcn/ui Components</a></li>
-</ul>
-<p>---</p>
-<p><strong>Desenvolvido para o mercado de beleza brasileiro</strong></p>
-<p>*Ultima atualizacao: Janeiro 2026*</p>
-</div>
-<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-bela360">arckhe-bela360</a></div>
-</body>
-</html>
+</pre> <p>---</p> <h2>Status do Projeto</h2> <h3>Implementado (~70%)</h3> <ul> <li>[x] Dashboard com KPIs</li> <li>[x] Agenda visual por profissional</li> <li>[x] CRM de clientes</li> <li>[x] Cadastro de servicos</li> <li>[x] Integracao WhatsApp (Evolution API)</li> <li>[x] Gestao financeira</li> <li>[x] Controle de estoque</li> <li>[x] Programa de fidelidade</li> <li>[x] Lista de espera</li> <li>[x] Marketing/Campanhas</li> <li>[x] Configuracoes do negocio</li> </ul> <h3>Em Desenvolvimento (~25%)</h3> <ul> <li>[ ] Conexao frontend-backend (mock data → APIs reais)</li> <li>[ ] Autenticacao completa (JWT funcionando)</li> <li>[ ] Automacoes agendadas (BullMQ)</li> <li>[ ] Webhooks de WhatsApp</li> </ul> <h3>Pendente (~5%)</h3> <ul> <li>[ ] App mobile (React Native)</li> <li>[ ] Integracao pagamentos (Stripe/PagSeguro)</li> <li>[ ] Relatorios exportaveis (PDF/Excel)</li> </ul> <p>---</p> <h2>Licenca</h2> <p>Este projeto esta sob a licenca MIT. Veja o arquivo <a href="LICENSE">LICENSE</a> para mais detalhes.</p> <p>---</p> <h2>Contribuindo</h2> <p>1. Fork o projeto</p> <p>2. Crie sua branch (<code>git checkout -b feature/nova-funcionalidade</code>)</p> <p>3. Commit suas mudancas (<code>git commit -m 'Adiciona nova funcionalidade'</code>)</p> <p>4. Push para a branch (<code>git push origin feature/nova-funcionalidade</code>)</p> <p>5. Abra um Pull Request</p> <p>---</p> <h2>Suporte</h2> <ul> <li><strong>Issues</strong>: <a href="https://github.com/seu-usuario/arckhe-bela360/issues">GitHub Issues</a></li> <li><strong>Documentacao</strong>: <a href="./docs/">docs/</a></li> </ul> <p>---</p> <h2>Links Uteis</h2> <ul> <li><a href="https://nextjs.org/docs">Next.js Documentation</a></li> <li><a href="https://www.prisma.io/docs">Prisma Documentation</a></li> <li><a href="https://doc.evolution-api.com/">Evolution API Documentation</a></li> <li><a href="https://tailwindcss.com/docs">TailwindCSS Documentation</a></li> <li><a href="https://ui.shadcn.com/">shadcn/ui Components</a></li> </ul> <p>---</p> <p><strong>Desenvolvido para o mercado de beleza brasileiro</strong></p> <p>*Ultima atualizacao: Janeiro 2026*</p> </div> <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-bela360">arckhe-bela360</a></div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

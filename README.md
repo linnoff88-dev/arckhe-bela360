@@ -1,4 +1,4 @@
-[![arckhe-bela360 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-bela360/)
+[![arckhe-bela360 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-bela360/guia/)
 
 # Bela360
 
